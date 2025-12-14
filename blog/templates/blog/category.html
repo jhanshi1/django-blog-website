@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block page_title %}
+    <h2>{{ category }}</h2>
+{% endblock page_title %}
+
+{% block page_content %}
+    {% if posts %}
+        {% for post in posts %}
+            <h4>
+                <a href="{% url 'blog:blog_detail' post.pk %}">
+                    {{ post.title }}
+                </a>
+            </h4>
+            <p>{{ post.body|truncatechars:150 }}</p>
+        {% endfor %}
+    {% else %}
+        <p>No posts found in this category.</p>
+    {% endif %}
+{% endblock page_content %}
